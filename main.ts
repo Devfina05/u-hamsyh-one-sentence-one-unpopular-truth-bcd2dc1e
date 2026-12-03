@@ -36,4 +36,7 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, LINE, "utf8");
-console.error(`wrote ${LINE.length}-character sentence to ${outPath}`);
+const wordCount = LINE.split(/\s+/).filter(Boolean).length;
+console.error(
+  `wrote ${LINE.length}-character, ${wordCount}-word sentence to ${outPath}`,
+);
